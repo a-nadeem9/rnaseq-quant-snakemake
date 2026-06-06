@@ -13,7 +13,7 @@ configfile: "workflow/config/config.yaml"
 SHEET = pd.read_csv(config["samplesheet"], sep="\t").set_index("sample")
 SAMPLES = SHEET.index.tolist()
 
-# Branch flag — override at runtime:  --config use_reference=true/false
+# Branch flag - override at runtime:  --config use_reference=true/false
 use_reference = parse_bool(config.get("use_reference", True), name="use_reference")
 
 # Helper functions for rule input

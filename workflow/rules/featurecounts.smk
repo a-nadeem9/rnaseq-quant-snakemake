@@ -1,5 +1,5 @@
 ############################
-# featureCounts — all BAMs at once → single combined matrix
+# featureCounts - all BAMs at once => single combined matrix
 # User-controllable params via config["featurecounts"]
 ############################
 

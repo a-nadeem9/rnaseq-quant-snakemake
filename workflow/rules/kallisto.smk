@@ -1,5 +1,5 @@
 ############################
-# Kallisto — split into index + quant (per professor feedback)
+# Kallisto - split into index + quant
 ############################
 
 rule kallisto_index:

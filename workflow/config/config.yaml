@@ -3,7 +3,7 @@ genome_fasta:   "reference/genome.fa"
 annotation_gtf: "reference/annotation.gtf"
 star_index_dir: "reference/STAR_index"
 read_length:    101
-use_reference:  true   # true → STAR + featureCounts  |  false → Trinity + RSEM + Kallisto
+use_reference:  true   # true => STAR + featureCounts  |  false => Trinity + RSEM + Kallisto
 
 # ── Trinity (de novo branch) ──────────────────────────────────────────────────
 trinity_max_memory: "10G"

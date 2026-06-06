@@ -1,5 +1,5 @@
 ############################
-# Merge reads — concatenate ALL samples into one R1 and one R2
+# Merge reads - concatenate ALL samples into one R1 and one R2
 # This produces a single pair of files for joint Trinity assembly
 ############################
 

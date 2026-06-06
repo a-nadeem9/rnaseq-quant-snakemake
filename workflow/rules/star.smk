@@ -1,6 +1,5 @@
 ############################
 # STAR index + alignment
-# (merged into one file per professor feedback)
 ############################
 
 rule star_index:

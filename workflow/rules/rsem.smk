@@ -1,5 +1,5 @@
 ############################
-# RSEM — split into index + quant (per professor feedback)
+# RSEM - split into index + quant
 # Track the RSEM/Bowtie2 reference files needed by downstream quantification.
 ############################
 

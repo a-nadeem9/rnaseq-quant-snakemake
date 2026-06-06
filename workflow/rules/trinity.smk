@@ -1,6 +1,5 @@
 ############################
-# Trinity — joint de novo assembly from ALL merged reads
-# Finalizes Trinity.tmp.fasta when Trinity exits without expected filenames.
+# Trinity - joint de novo assembly from ALL merged reads
 ############################
 
 rule trinity:

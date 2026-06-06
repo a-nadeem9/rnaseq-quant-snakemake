@@ -1,5 +1,5 @@
 ############################
-# MultiQC — aggregate QC reports
+# MultiQC - aggregate QC reports
 ############################
 
 rule multiqc:
