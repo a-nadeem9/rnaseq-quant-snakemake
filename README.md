@@ -1,8 +1,4 @@
-# RNA-seq Pipeline — HCC1395 Tumour vs Normal
-
-Snakemake pipeline for paired-end RNA-seq analysis of the HCC1395 breast cancer cell line (3 tumour + 3 normal replicates). Supports two quantification strategies selectable at runtime.
-
-## Pipeline overview
+ ## Pipeline overview
 
 ![RNA-seq Snakemake workflow](pipeline_overview.png)
 
