@@ -1,0 +1,55 @@
+import pandas as pd
+from config_helpers import parse_bool
+
+DEFAULT_THREADS = 8
+
+configfile: "workflow/config/config.yaml"
+
+# ---------------------------------------------------------------------------
+#  Parse the sample sheet
+#  Columns: sample, condition, fq1, fq2
+# ---------------------------------------------------------------------------
+
+SHEET = pd.read_csv(config["samplesheet"], sep="\t").set_index("sample")
+SAMPLES = SHEET.index.tolist()
+
+# Branch flag — override at runtime:  --config use_reference=true/false
+use_reference = parse_bool(config.get("use_reference", True), name="use_reference")
+
+# Helper functions for rule input
+def fq1(wc):
+    return SHEET.loc[wc.sample, "fq1"]
+
+def fq2(wc):
+    return SHEET.loc[wc.sample, "fq2"]
+
+# ---------------------------------------------------------------------------
+#  Include modular rule files
+# ---------------------------------------------------------------------------
+include: "rules/preprocess_qc.smk"
+
+if use_reference:
+    include: "rules/star.smk"
+    include: "rules/featurecounts.smk"
+else:
+    include: "rules/merge_reads.smk"
+    include: "rules/trinity.smk"
+    include: "rules/kallisto.smk"
+    include: "rules/rsem.smk"
+
+include: "rules/multiqc.smk"
+
+# ---------------------------------------------------------------------------
+#  Final targets
+# ---------------------------------------------------------------------------
+rule all:
+    input:
+        "results/qc/multiqc/multiqc_report.html",
+        # Reference branch
+        "results/counts/all_samples.counts.txt"
+            if use_reference else [],
+        # De novo branch
+        expand("results/rsem/{sample}.genes.results",    sample=SAMPLES)
+            if not use_reference else [],
+        expand("results/kallisto/{sample}/abundance.tsv", sample=SAMPLES)
+            if not use_reference else [],

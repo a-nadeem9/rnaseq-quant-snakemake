@@ -1,0 +1,19 @@
+samplesheet:    "samples.tsv"
+genome_fasta:   "reference/genome.fa"
+annotation_gtf: "reference/annotation.gtf"
+star_index_dir: "reference/STAR_index"
+read_length:    101
+use_reference:  true   # true → STAR + featureCounts  |  false → Trinity + RSEM + Kallisto
+
+# ── Trinity (de novo branch) ──────────────────────────────────────────────────
+trinity_max_memory: "10G"
+
+# ── featureCounts options (reference branch) ──────────────────────────────────
+featurecounts:
+  strand:              0        # 0 = unstranded, 1 = stranded, 2 = reversely stranded
+  feature_type:        "exon"   # GTF feature type for counting
+  attribute_type:      "gene_id" # GTF attribute for grouping
+  count_multimapping:  false    # -M flag: count multi-mapping reads
+  count_multi_overlap: false    # -O flag: count reads overlapping multiple features
+  min_mapping_quality: 0        # -Q flag: minimum mapping quality
+  extra_flags:         ""       # any additional featureCounts flags
